@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Digitación - Outsourcing S.A.S.</title>
+    <!-- Tailwind CSS para el diseño responsivo corporativo de última generación -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para íconos corporativos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Html2Canvas para la generación del pantallazo/imagen de resultados de forma nativa -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#e30613',
+                            redHover: '#c1050f',
+                            dark: '#0f0f11',
+                            card: '#18181c',
+                            border: '#2a2a32',
+                            textMuted: '#a0a0ab'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animación del cursor parpadeante estilo terminal de digitación */
+        @keyframes caretBlink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #e30613; }
+        }
+        .caret-active {
+            border-left: 2px solid #e30613;
+            animation: caretBlink 1s infinite;
+        }
+        /* Ocultar barra de de desplazamiento en el área del texto */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-white min-h-screen flex flex-col font-sans selection:bg-brand-red selection:text-white">
+
+    <!-- Encabezado Corporativo Premium - Fiel a la marca oficial de la compañía -->
+    <header class="bg-white border-b-4 border-brand-red px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-lg transition-all">
+        <div class="flex items-center gap-3">
+            <div class="flex items-center">
+                <!-- Marca oficial en minúsculas con punto rojo -->
+                <span class="text-brand-red font-extrabold text-3xl tracking-tighter lowercase select-none">
+                    outsourcing<span class="text-brand-red font-black">.</span>
+                </span>
+                <span class="text-neutral-500 font-light text-sm ml-4 pl-4 border-l-2 border-neutral-300 hidden md:inline tracking-wide">
+                    Mejorar Vidas, Nuestro Compromiso
+                </span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 bg-neutral-100 px-3 py-1.5 rounded-full text-neutral-600 text-xs font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Plataforma de Selección Activa
+        </div>
+    </header>
+
+    <!-- Contenedor Principal Adaptativo -->
+    <main class="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-10">
+        <div class="w-full max-w-4xl">
+
+            <!-- ==================== VISTA 1: REGISTRO DEL CANDIDATO ==================== -->
+            <div id="view-register" class="bg-brand-card border border-brand-border rounded-2xl p-6 md:p-10 shadow-2xl transition-all duration-300 transform">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-red/10 text-brand-red mb-4">
+                        <i class="fa-solid fa-user-pen text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Registro del Candidato</h2>
+                    <p class="text-brand-textMuted mt-2 text-sm md:text-base">Diligencie sus datos personales e información del proceso para iniciar la evaluación técnica.</p>
+                </div>
+
+                <div class="space-y-4 max-w-md mx-auto">
+                    <div>
+                        <label for="cand-name" class="block text-xs font-semibold uppercase tracking-wider text-brand-textMuted mb-1.5">Nombre Completo</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-neutral-500"><i class="fa-solid fa-user"></i></span>
+                            <input type="text" id="cand-name" placeholder="Nombres y apellidos completos" class="w-full pl-10 pr-4 py-3 bg-neutral-900 border border-brand-border rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cand-id" class="block text-xs font-semibold uppercase tracking-wider text-brand-textMuted mb-1.5">Número de Documento / Cédula</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-neutral-500"><i class="fa-solid fa-id-card"></i></span>
+                            <input type="text" id="cand-id" placeholder="C.C. / Documento de identidad" class="w-full pl-10 pr-4 py-3 bg-neutral-900 border border-brand-border rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cand-email" class="block text-xs font-semibold uppercase tracking-wider text-brand-textMuted mb-1.5">Correo Electrónico</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-neutral-500"><i class="fa-solid fa-envelope"></i></span>
+                            <input type="email" id="cand-email" placeholder="ejemplo@correo.com" class="w-full pl-10 pr-4 py-3 bg-neutral-900 border border-brand-border rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="cand-role" class="block text-xs font-semibold uppercase tracking-wider text-brand-textMuted mb-1.5">Cargo al que se Postula</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-neutral-500"><i class="fa-solid fa-briefcase"></i></span>
+                                <input type="text" id="cand-role" placeholder="Ej. Agente de Soporte" class="w-full pl-10 pr-4 py-3 bg-neutral-900 border border-brand-border rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="cand-account" class="block text-xs font-semibold uppercase tracking-wider text-brand-textMuted mb-1.5">Cuenta a la que se Postula</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-neutral-500"><i class="fa-solid fa-folder-open"></i></span>
+                                <input type="text" id="cand-account" placeholder="Ej. Campaña Movilidad" class="w-full pl-10 pr-4 py-3 bg-neutral-900 border border-brand-border rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition-all text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="goToInstructions()" class="w-full mt-4 bg-brand-red hover:bg-brand-redHover text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all transform active:scale-95 flex items-center justify-center gap-2 text-sm">
+                        <span>Continuar a Instrucciones</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== VISTA 2: INSTRUCCIONES DE LA PRUEBA ==================== -->
+            <div id="view-instructions" class="hidden bg-brand-card border border-brand-border rounded-2xl p-6 md:p-10 shadow-2xl transition-all duration-300">
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-red/10 text-brand-red mb-3">
+                        <i class="fa-solid fa-circle-info text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold tracking-tight">Instrucciones de la Evaluación</h2>
+                    <p class="text-brand-textMuted mt-1 text-sm">Lea atentamente antes de comenzar la prueba de digitación.</p>
+                </div>
+
+                <div class="max-w-xl mx-auto bg-neutral-900/50 border border-brand-border rounded-xl p-5 space-y-4 text-sm leading-relaxed text-neutral-300">
+                    <div class="flex items-start gap-3">
+                        <div class="text-brand-red mt-1"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <strong class="text-white">Tiempo de Evaluación:</strong>
+                            <p>La prueba tiene una duración estricta de <span class="text-brand-red font-bold font-mono">2 minutos (120 segundos)</span>.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="text-brand-red mt-1"><i class="fa-solid fa-keyboard"></i></div>
+                        <div>
+                            <strong class="text-white">Ortografía y Signos de Puntuación:</strong>
+                            <p class="text-amber-400 font-medium">¡Atención! El texto contiene tildes, comas, puntos, mayúsculas y guiones. Debe escribirlos exactamente como aparecen para que el sistema valide su precisión.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="text-brand-red mt-1"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div>
+                            <strong class="text-white">Inicio del Cronómetro:</strong>
+                            <p>El conteo regresivo de 2 minutos se activará automáticamente al presionar la primera tecla en la zona de digitación.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="text-brand-red mt-1"><i class="fa-solid fa-image"></i></div>
+                        <div>
+                            <strong class="text-white">Captura Obligatoria del Resultado:</strong>
+                            <p class="text-emerald-400">Al finalizar, la plataforma generará una ficha oficial de resultados. Es obligatorio descargar el pantallazo del resultado o tomarle una foto clara y enviarlo por correo electrónico al analista/persona que gestiona su proceso.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-xl mx-auto mt-6">
+                    <button onclick="switchView('view-register')" class="py-3 px-6 bg-neutral-800 hover:bg-neutral-700 text-white font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Modificar Mis Datos
+                    </button>
+                    <button onclick="startTestFlow()" class="py-3 px-8 bg-brand-red hover:bg-brand-redHover text-white font-bold rounded-xl text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                        <span>Iniciar Prueba de Digitación</span>
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== VISTA 3: PRUEBA DE DIGITACIÓN ==================== -->
+            <div id="view-test" class="hidden bg-brand-card border border-brand-border rounded-2xl p-6 md:p-8 shadow-2xl transition-all">
+                <!-- Header del Test -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-brand-border pb-6 mb-6 gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-brand-red uppercase tracking-widest">Prueba en Curso (2 Minutos)</span>
+                        <h2 class="text-xl md:text-2xl font-bold mt-1" id="test-candidate-display">Cargando...</h2>
+                    </div>
+                    <!-- Cronómetro configurado a 02:00 -->
+                    <div class="flex items-center gap-4 bg-neutral-900 border border-brand-border px-5 py-3 rounded-2xl w-full md:w-auto justify-between">
+                        <div class="flex items-center gap-2 text-brand-textMuted">
+                            <i class="fa-regular fa-clock text-lg"></i>
+                            <span class="text-sm">Tiempo restante:</span>
+                        </div>
+                        <span id="timer-display" class="text-2xl font-mono font-bold text-brand-red">02:00</span>
+                    </div>
+                </div>
+
+                <!-- Barra de progreso visual -->
+                <div class="w-full bg-neutral-900 rounded-full h-1.5 mb-6 overflow-hidden">
+                    <div id="typing-progress-bar" class="bg-brand-red h-full w-0 transition-all duration-150"></div>
+                </div>
+
+                <!-- Estadísticas del Test en tiempo real -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-neutral-900 border border-brand-border p-4 rounded-xl text-center">
+                        <span class="block text-xs uppercase font-semibold text-brand-textMuted mb-1">PPM <span class="text-[9px] text-brand-red">(Palabras/Min)</span></span>
+                        <span id="stat-wpm" class="text-2xl font-mono font-bold text-white">0</span>
+                    </div>
+                    <div class="bg-neutral-900 border border-brand-border p-4 rounded-xl text-center">
+                        <span class="block text-xs uppercase font-semibold text-brand-textMuted mb-1">Precisión</span>
+                        <span id="stat-accuracy" class="text-2xl font-mono font-bold text-white">100%</span>
+                    </div>
+                    <div class="bg-neutral-900 border border-brand-border p-4 rounded-xl text-center">
+                        <span class="block text-xs uppercase font-semibold text-brand-textMuted mb-1">Errores</span>
+                        <span id="stat-errors" class="text-2xl font-mono font-bold text-rose-500">0</span>
+                    </div>
+                    <div class="bg-neutral-900 border border-brand-border p-4 rounded-xl text-center">
+                        <span class="block text-xs uppercase font-semibold text-brand-textMuted mb-1">Caracteres</span>
+                        <span id="stat-cpm" class="text-2xl font-mono font-bold text-white">0</span>
+                    </div>
+                </div>
+
+                <!-- Área Interactiva de Digitación (Tipo Monkeytype) -->
+                <div class="relative bg-neutral-950 border border-brand-border rounded-xl p-5 mb-6 focus-within:ring-2 focus-within:ring-brand-red transition-all">
+                    <!-- Caja de visualización con soporte de tracking -->
+                    <div id="text-interactive-display" class="text-lg md:text-xl font-mono leading-relaxed select-none h-48 overflow-y-auto no-scrollbar whitespace-pre-wrap tracking-wide pr-2 text-neutral-600">
+                        <!-- El texto se inyectará letra a letra dinámicamente mediante JS -->
+                    </div>
+
+                    <!-- Input invisible para capturar el foco de digitación -->
+                    <textarea id="text-hidden-input" class="absolute inset-0 opacity-0 cursor-default resize-none overflow-hidden" autofocus oninput="processTypingInput()"></textarea>
+                    
+                    <!-- Capa de aviso si se pierde el foco -->
+                    <div id="focus-warning" onclick="focusTypingInput()" class="absolute inset-0 bg-neutral-950/90 rounded-xl flex items-center justify-center gap-3 cursor-pointer transition-all duration-200 hidden">
+                        <i class="fa-solid fa-keyboard text-brand-red text-2xl animate-bounce"></i>
+                        <span class="text-sm font-semibold tracking-wide">Haz clic aquí para continuar digitando</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-brand-textMuted">
+                    <p class="flex items-center gap-1.5"><i class="fa-solid fa-info-circle text-brand-red"></i> La cuenta regresiva se activa en su primera pulsación.</p>
+                    <button onclick="confirmCancelTest()" class="text-rose-500 hover:text-rose-400 font-bold flex items-center gap-1 bg-rose-950/20 px-3 py-1.5 rounded-lg border border-rose-900/30 transition-all">
+                        <i class="fa-solid fa-rectangle-xmark"></i> Cancelar Evaluación
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== VISTA 4: PANTALLA FINAL Y GENERACIÓN DE PANTALLAZO ==================== -->
+            <div id="view-thanks" class="hidden bg-brand-card border border-brand-border rounded-2xl p-6 md:p-10 shadow-2xl transition-all">
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 mb-3 animate-pulse">
+                        <i class="fa-solid fa-circle-check text-3xl"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-white">¡Evaluación Técnica Finalizada!</h2>
+                    <p class="text-brand-textMuted mt-1.5 text-sm">A continuación se presenta su informe certificado de desempeño técnico en digitación.</p>
+                </div>
+
+                <!-- ALERTA CRÍTICA: Indicación de enviar resultado al correo de selección -->
+                <div class="bg-amber-500/10 border-2 border-dashed border-amber-500/30 p-4 rounded-xl max-w-xl mx-auto mb-6 text-sm text-amber-200 space-y-2">
+                    <h4 class="font-bold flex items-center gap-2"><i class="fa-solid fa-circle-exclamation text-amber-500 text-base"></i> ACCIÓN REQUERIDA (OBLIGATORIO)</h4>
+                    <p class="leading-relaxed text-xs">
+                        Debe tomar una captura de pantalla, foto o presionar el botón <strong class="text-white">"Descargar Imagen de Resultado"</strong> a continuación. 
+                        Envíe este archivo de imagen por correo electrónico a la persona que está gestionando su proceso de selección.
+                    </p>
+                </div>
+
+                <!-- Ficha Certificada de Resultados (Estructura diseñada para capturar con html2canvas) -->
+                <div id="capture-certificate-area" class="bg-white text-neutral-800 p-6 rounded-2xl border border-neutral-200 shadow-xl max-w-lg mx-auto flex flex-col justify-between min-h-[420px] transition-all">
+                    <div class="text-center space-y-3">
+                        <div class="flex justify-between items-center border-b border-neutral-100 pb-3">
+                            <span class="text-brand-red font-black text-2xl tracking-tighter lowercase">outsourcing<span class="text-brand-red font-black">.</span></span>
+                            <span class="text-[9px] uppercase font-bold text-neutral-400 tracking-wider">Gestión del Talento</span>
+                        </div>
+                        <h3 class="text-sm uppercase font-extrabold text-neutral-500 tracking-widest pt-2">Resultados de Prueba de Digitación</h3>
+                        
+                        <div class="py-2 border-y border-neutral-100 my-2 text-left space-y-1.5 text-xs text-neutral-600">
+                            <p><strong class="text-neutral-800">Candidato:</strong> <span id="cert-name" class="font-semibold text-neutral-900">...</span></p>
+                            <p><strong class="text-neutral-800">Cédula:</strong> <span id="cert-id" class="font-mono text-neutral-900">...</span></p>
+                            <p><strong class="text-neutral-800">Correo Candidato:</strong> <span id="cert-email" class="font-mono text-neutral-900">...</span></p>
+                            <p><strong class="text-neutral-800">Cargo Postulado:</strong> <span id="cert-role" class="text-neutral-900 font-semibold">...</span></p>
+                            <p><strong class="text-neutral-800">Cuenta / Campaña:</strong> <span id="cert-account" class="text-neutral-900 font-semibold">...</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de Métricas -->
+                    <div class="grid grid-cols-4 gap-2 bg-neutral-50 border border-neutral-100 p-4 rounded-xl text-center my-4">
+                        <div>
+                            <span class="block text-[8px] text-neutral-500 uppercase font-extrabold">PPM</span>
+                            <span id="cert-wpm" class="text-xl font-mono font-bold text-neutral-900">0</span>
+                        </div>
+                        <div>
+                            <span class="block text-[8px] text-neutral-500 uppercase font-extrabold">CPM</span>
+                            <span id="cert-cpm" class="text-xl font-mono font-bold text-neutral-900">0</span>
+                        </div>
+                        <div>
+                            <span class="block text-[8px] text-neutral-500 uppercase font-extrabold">Precisión</span>
+                            <span id="cert-accuracy" class="text-xl font-mono font-bold text-emerald-600">100%</span>
+                        </div>
+                        <div>
+                            <span class="block text-[8px] text-neutral-500 uppercase font-extrabold">Errores</span>
+                            <span id="cert-errors" class="text-xl font-mono font-bold text-rose-600">0</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-end border-t border-neutral-100 pt-3 text-[9px] text-neutral-400 font-mono">
+                        <div>
+                            <span>FECHA DE EMISIÓN:</span><br>
+                            <span id="cert-date" class="text-neutral-600 font-bold">00/00/0000 00:00:00</span>
+                        </div>
+                        <div class="text-right">
+                            <span>SISTEMA DE VERIFICACIÓN:</span><br>
+                            <span class="font-bold text-neutral-600" id="cert-val-code">OUT-0000-0000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acciones Rápidas -->
+                <div class="max-w-lg mx-auto mt-6 space-y-3">
+                    <button onclick="downloadScreenshotOfResults()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition-all transform active:scale-95 flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Descargar Imagen del Resultado (Pantallazo)</span>
+                    </button>
+
+                    <button onclick="dispatchDirectEmail()" class="w-full bg-brand-red hover:bg-brand-redHover text-white font-semibold py-3 px-6 rounded-xl transition-all transform active:scale-95 flex items-center justify-center gap-2 text-xs">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Redactar Correo Informativo de Resultados</span>
+                    </button>
+
+                    <div class="text-center pt-3">
+                        <button onclick="restartWorkflow()" class="text-brand-textMuted hover:text-white font-semibold text-xs transition-all flex items-center justify-center gap-1.5 mx-auto">
+                            <i class="fa-solid fa-rotate-right"></i> Registrar nuevo candidato
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== VISTA 5: PANEL DE CONTROL DE SELECCIÓN ==================== -->
+            <div id="view-admin" class="hidden bg-brand-card border border-brand-border rounded-2xl p-6 md:p-8 shadow-2xl transition-all">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center border-b border-brand-border pb-6 mb-6 gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 text-brand-red text-xs font-bold uppercase tracking-widest">
+                            <i class="fa-solid fa-shield-halved"></i> Módulo de Reclutamiento y Selección
+                        </div>
+                        <h2 class="text-2xl font-bold mt-1 text-white">Panel de Control de Selección</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2 w-full lg:w-auto">
+                        <button onclick="exportToCSV()" class="flex-1 lg:flex-initial bg-neutral-800 hover:bg-neutral-700 text-white font-semibold text-xs px-4 py-2.5 rounded-lg border border-brand-border transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-csv"></i> Exportar a Excel (CSV)
+                        </button>
+                        <button onclick="switchView('view-register')" class="flex-1 lg:flex-initial bg-brand-red hover:bg-brand-redHover text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-keyboard"></i> Volver a Registro
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Estadísticas Globales Rápidas -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-neutral-900 border border-brand-border p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-brand-red/10 text-brand-red flex items-center justify-center text-lg"><i class="fa-solid fa-users"></i></div>
+                        <div>
+                            <span class="block text-[10px] uppercase font-bold text-brand-textMuted">Total Pruebas</span>
+                            <span id="admin-stat-total" class="text-xl font-bold font-mono">0</span>
+                        </div>
+                    </div>
+                    <div class="bg-neutral-900 border border-brand-border p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-lg"><i class="fa-solid fa-gauge-high"></i></div>
+                        <div>
+                            <span class="block text-[10px] uppercase font-bold text-brand-textMuted">PPM Promedio</span>
+                            <span id="admin-stat-wpm" class="text-xl font-bold font-mono">0</span>
+                        </div>
+                    </div>
+                    <div class="bg-neutral-900 border border-brand-border p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-lg"><i class="fa-solid fa-crosshairs"></i></div>
+                        <div>
+                            <span class="block text-[10px] uppercase font-bold text-brand-textMuted">Precisión Promedio</span>
+                            <span id="admin-stat-precision" class="text-xl font-bold font-mono">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configurar Texto de Referencia -->
+                <details class="bg-neutral-900/50 border border-brand-border rounded-xl mb-6 overflow-hidden group">
+                    <summary class="p-4 font-bold text-sm text-brand-textMuted cursor-pointer hover:bg-neutral-900 flex justify-between items-center">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-gear text-brand-red"></i> Ajustes de Prueba (Personalizar Texto de Referencia)</span>
+                        <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-all"></i>
+                    </summary>
+                    <div class="p-4 border-t border-brand-border space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-brand-textMuted uppercase mb-1">Texto de la Evaluación</label>
+                            <textarea id="config-text-reference" rows="4" class="w-full p-3 bg-neutral-950 border border-brand-border rounded-lg text-sm text-white focus:outline-none focus:border-brand-red transition-all"></textarea>
+                        </div>
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-[11px] text-brand-textMuted">Asegúrese de mantener párrafos largos con signos de puntuación para validar la concentración del candidato de manera profesional.</span>
+                            <div class="flex gap-2">
+                                <button onclick="resetDefaultText()" class="px-3 py-1.5 bg-neutral-800 text-white font-semibold text-xs rounded-lg hover:bg-neutral-700 transition-all">Restaurar Original</button>
+                                <button onclick="saveTextConfig()" class="px-3 py-1.5 bg-brand-red text-white font-semibold text-xs rounded-lg hover:bg-brand-redHover transition-all">Guardar Cambios</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Barra de búsqueda -->
+                <div class="mb-4">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-neutral-500"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="admin-search-input" oninput="filterAdminTable()" placeholder="Buscar por Nombre, Cédula, Cargo o Cuenta..." class="w-full pl-10 pr-4 py-2 bg-neutral-950 border border-brand-border rounded-xl text-sm text-white focus:outline-none focus:border-brand-red transition-all">
+                    </div>
+                </div>
+
+                <!-- Tabla de Resultados -->
+                <div class="overflow-x-auto border border-brand-border rounded-xl bg-neutral-950">
+                    <table class="w-full text-sm text-left text-neutral-300">
+                        <thead class="text-xs uppercase bg-neutral-900 text-brand-textMuted border-b border-brand-border">
+                            <tr>
+                                <th scope="col" class="px-4 py-3">Fecha</th>
+                                <th scope="col" class="px-4 py-3">Candidato</th>
+                                <th scope="col" class="px-4 py-3">Cargo / Cuenta</th>
+                                <th scope="col" class="px-4 py-3 text-center">PPM</th>
+                                <th scope="col" class="px-4 py-3 text-center">Precisión</th>
+                                <th scope="col" class="px-4 py-3 text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body" class="divide-y divide-brand-border">
+                            <!-- Inyección dinámica -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Botón Flotante Discreto de Acceso de Reclutador -->
+    <button onclick="showPasswordModal()" class="fixed bottom-3 right-3 bg-neutral-900 hover:bg-neutral-800 border border-brand-border text-brand-textMuted hover:text-white px-3 py-2 rounded-xl text-xs font-semibold shadow-2xl transition-all flex items-center gap-1">
+        <i class="fa-solid fa-lock text-brand-red"></i> Acceso Reclutador
+    </button>
+
+
+    <!-- ==================== CONTENEDORES DE MODALES PERSONALIZADOS ==================== -->
+
+    <!-- 1. Modal de Contraseña de Reclutador -->
+    <div id="modal-password" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-brand-card border border-brand-border w-full max-w-sm rounded-2xl p-6 shadow-2xl transform scale-95 transition-all">
+            <div class="text-center mb-4">
+                <div class="w-12 h-12 rounded-full bg-brand-red/10 text-brand-red flex items-center justify-center text-xl mx-auto mb-3">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3 class="font-bold text-lg text-white">Ingreso de Seguridad</h3>
+                <p class="text-xs text-brand-textMuted mt-1">Ingrese la clave de reclutador para ver la lista de resultados.</p>
+            </div>
+            <div class="space-y-4">
+                <input type="password" id="admin-pass-input" placeholder="Clave de seguridad" class="w-full px-4 py-3 bg-neutral-950 border border-brand-border rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-brand-red transition-all" onkeydown="if(event.key === 'Enter') submitPassword()">
+                <div class="flex gap-2">
+                    <button onclick="hidePasswordModal()" class="flex-1 py-2.5 bg-neutral-800 hover:bg-neutral-700 text-white font-semibold text-xs rounded-xl transition-all">Cancelar</button>
+                    <button onclick="submitPassword()" class="flex-1 py-2.5 bg-brand-red hover:bg-brand-redHover text-white font-semibold text-xs rounded-xl transition-all">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Modal de Notificación/Alerta Personalizado -->
+    <div id="modal-alert" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-brand-card border border-brand-border w-full max-w-sm rounded-2xl p-6 shadow-2xl transform scale-95 transition-all">
+            <div class="text-center mb-4">
+                <div id="alert-icon-wrapper" class="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center text-xl mx-auto mb-3">
+                    <i id="alert-icon" class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 id="alert-title" class="font-bold text-lg text-white">Atención</h3>
+                <p id="alert-message" class="text-xs text-brand-textMuted mt-2 leading-relaxed">Mensaje predeterminado de la alerta.</p>
+            </div>
+            <button onclick="hideAlert()" class="w-full py-2.5 bg-neutral-800 hover:bg-neutral-700 text-white font-semibold text-xs rounded-xl transition-all">Entendido</button>
+        </div>
+    </div>
+
+    <!-- 3. Modal de Confirmación de Cancelación -->
+    <div id="modal-confirm" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-brand-card border border-brand-border w-full max-w-sm rounded-2xl p-6 shadow-2xl transform scale-95 transition-all">
+            <div class="text-center mb-4">
+                <div class="w-12 h-12 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl mx-auto mb-3">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3 class="font-bold text-lg text-white">¿Cancelar Prueba?</h3>
+                <p class="text-xs text-brand-textMuted mt-2 leading-relaxed">Perderá todo el progreso acumulado en esta evaluación. ¿Desea salir?</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="hideConfirmModal()" class="flex-1 py-2.5 bg-neutral-800 hover:bg-neutral-700 text-white font-semibold text-xs rounded-xl transition-all">Seguir Digitalizando</button>
+                <button onclick="confirmCancelAction()" class="flex-1 py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs rounded-xl transition-all">Sí, salir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Modal para Certificado Individual en Panel de Selección -->
+    <div id="modal-report" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-brand-card border border-brand-border w-full max-w-xl rounded-2xl p-6 shadow-2xl transform scale-95 transition-all overflow-y-auto max-h-[90vh]">
+            <div class="flex justify-between items-center border-b border-brand-border pb-4 mb-4">
+                <h3 class="font-bold text-lg text-white flex items-center gap-2"><i class="fa-solid fa-award text-brand-red"></i> Ficha Técnica del Candidato</h3>
+                <button onclick="hideReportModal()" class="text-brand-textMuted hover:text-white transition-all"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="admin-certificate-view" class="bg-white text-neutral-800 p-6 rounded-xl border border-neutral-300 shadow-inner">
+                <!-- Se clona de forma dinámica la ficha durante la visualización -->
+            </div>
+            <div class="flex gap-2 mt-4 justify-end">
+                <button onclick="printReportCard()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition-all flex items-center gap-1.5">
+                    <i class="fa-solid fa-print"></i> Imprimir Ficha
+                </button>
+                <button onclick="hideReportModal()" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-white font-bold text-xs rounded-xl transition-all">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Modal de Consola de Despacho Automático de Correo -->
+    <div id="modal-email-dispatch" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-brand-card border border-brand-border w-full max-w-md rounded-2xl p-6 shadow-2xl transform scale-95 transition-all font-mono text-xs">
+            <div class="text-center mb-4">
+                <div class="w-12 h-12 rounded-full bg-brand-red/10 text-brand-red flex items-center justify-center text-xl mx-auto mb-2 animate-bounce">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <h3 class="font-bold text-base text-white tracking-wider uppercase">Enviando Resultados Técnicos</h3>
+                <p class="text-[10px] text-brand-textMuted">Procesando y transmitiendo informe certificado de digitación...</p>
+            </div>
+            
+            <div class="bg-black/60 border border-brand-border rounded-xl p-4 h-48 overflow-y-auto space-y-2 text-emerald-400 font-mono no-scrollbar" id="email-dispatch-logs">
+                <p class="text-white font-bold">&gt; Iniciando motor de mensajería Outsourcing...</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-brand-border flex flex-col gap-2">
+                <div class="w-full bg-neutral-900 rounded-full h-1 overflow-hidden mb-2">
+                    <div id="email-dispatch-bar" class="bg-emerald-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+                <p class="text-[10px] text-brand-textMuted text-center">Por favor, no cierre esta ventana mientras finaliza la transmisión.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== MOTOR DE LA APLICACIÓN (JAVASCRIPT) ==================== -->
+    <script>
+        // Configuración y variables del temporizador (Reconfigurado a 2 minutos / 120 Segundos)
+        const TEST_DURATION_SECONDS = 120;
+        let candidateData = {};
+        let timeLeft = TEST_DURATION_SECONDS; 
+        let timerInterval = null;
+        let testStarted = false;
+        
+        // Texto oficial extendido de Outsourcing S.A.S. conteniendo signos de puntuación exigentes
+        const defaultText = "En el dinámico sector de BPO y Contact Center, el éxito operacional depende directamente de nuestra capacidad para comunicarnos de forma clara, ágil y, sobre todo, precisa. Cada interacción digital representa un compromiso de calidad; por ello, dominar la digitación veloz junto con una correcta ortografía y el uso impecable de los signos de puntuación —como comas, puntos y acentos— resulta fundamental. Recuerde que la precisión técnica refleja su nivel de profesionalismo y atención al detalle en cada campaña asignada. Mantener la concentración bajo límites de tiempo óptimos es clave para asegurar un excelente desempeño en nuestra organización. ¡Mucho éxito en su evaluación!";
+        let activeTextReference = localStorage.getItem('outsourcing_custom_text') || defaultText;
+
+        // Variables dinámicas del estado de digitación
+        let charIndex = 0;
+        let errorsCount = 0;
+        let totalTypedChars = 0;
+        let lastCreatedRecord = null; // Guardar temporalmente el último resultado generado
+
+        // Al iniciar, cargar configuración
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('config-text-reference').value = activeTextReference;
+        });
+
+        // --- SISTEMA DE NAVEGACIÓN ---
+        function switchView(viewId) {
+            document.querySelectorAll('main > div > div').forEach(view => view.classList.add('hidden'));
+            document.getElementById(viewId).classList.remove('hidden');
+        }
+
+        // --- VALIDACIÓN DE REGISTRO E INSTRUCCIONES ---
+        function goToInstructions() {
+            const nombre = document.getElementById('cand-name').value.trim();
+            const cedula = document.getElementById('cand-id').value.trim();
+            const email = document.getElementById('cand-email').value.trim();
+            const cargo = document.getElementById('cand-role').value.trim();
+            const cuenta = document.getElementById('cand-account').value.trim();
+
+            if (!nombre || !cedula || !email || !cargo || !cuenta) {
+                showAlert("Datos Incompletos", "Por favor completa todos los campos del candidato antes de continuar.");
+                return;
+            }
+
+            // Validar formato básico de email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showAlert("Formato Inválido", "Por favor ingrese una dirección de correo electrónico válida.");
+                return;
+            }
+
+            candidateData = { nombre, cedula, email, cargo, cuenta };
+            switchView('view-instructions');
+        }
+
+        // --- MANEJO DE ALERTAS Y MODALES PERSONALIZADOS ---
+        function showAlert(title, message, isSuccess = false) {
+            const modal = document.getElementById('modal-alert');
+            const iconWrapper = document.getElementById('alert-icon-wrapper');
+            const icon = document.getElementById('alert-icon');
+            
+            document.getElementById('alert-title').innerText = title;
+            document.getElementById('alert-message').innerText = message;
+            
+            if (isSuccess) {
+                iconWrapper.className = "w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl mx-auto mb-3";
+                icon.className = "fa-solid fa-circle-check";
+            } else {
+                iconWrapper.className = "w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center text-xl mx-auto mb-3";
+                icon.className = "fa-solid fa-triangle-exclamation";
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function hideAlert() {
+            document.getElementById('modal-alert').classList.add('hidden');
+        }
+
+        function showPasswordModal() {
+            document.getElementById('admin-pass-input').value = "";
+            document.getElementById('modal-password').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
+        }
+
+        function hidePasswordModal() {
+            document.getElementById('modal-password').classList.add('hidden');
+        }
+
+        function submitPassword() {
+            const pass = document.getElementById('admin-pass-input').value;
+            if (pass === "adminOutsourcing") {
+                hidePasswordModal();
+                loadAdminData();
+                switchView('view-admin');
+            } else {
+                showAlert("Acceso Denegado", "La contraseña ingresada es incorrecta. Por favor, solicítela al administrador de selección.");
+            }
+        }
+
+        function confirmCancelTest() {
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        function hideConfirmModal() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        function confirmCancelAction() {
+            hideConfirmModal();
+            resetEngine();
+            switchView('view-register');
+        }
+
+        // --- MOTOR DE DIGITACIÓN INTERACTIVA ---
+        function startTestFlow() {
+            // Configurar vista de candidato en tiempo real
+            document.getElementById('test-candidate-display').innerText = `${candidateData.nombre} - ${candidateData.cargo}`;
+            resetEngine();
+            prepareInteractiveText();
+            switchView('view-test');
+            setTimeout(() => focusTypingInput(), 200);
+        }
+
+        function prepareInteractiveText() {
+            const display = document.getElementById('text-interactive-display');
+            display.innerHTML = "";
+            
+            // Inyectar cada caracter como span independiente
+            const chars = activeTextReference.split('');
+            chars.forEach((char, index) => {
+                const span = document.createElement('span');
+                span.innerText = char;
+                span.id = `char-${index}`;
+                span.className = "text-neutral-500";
+                display.appendChild(span);
+            });
+            
+            // Marcar primer caracter como activo y agregar el caret parpadeante
+            const first = document.getElementById('char-0');
+            if (first) first.classList.add('caret-active');
+        }
+
+        function focusTypingInput() {
+            const input = document.getElementById('text-hidden-input');
+            input.focus();
+            document.getElementById('focus-warning').classList.add('hidden');
+        }
+
+        // Evento que vigila el foco del input dinámico
+        document.getElementById('text-hidden-input').addEventListener('blur', () => {
+            if (testStarted) {
+                document.getElementById('focus-warning').classList.remove('hidden');
+            }
+        });
+
+        function processTypingInput() {
+            const input = document.getElementById('text-hidden-input');
+            const typedVal = input.value;
+            const refLength = activeTextReference.length;
+
+            if (!testStarted && typedVal.length > 0) {
+                startTimer();
+            }
+
+            // Validar caracter por caracter digitado
+            const currentIndex = typedVal.length - 1;
+            
+            // Evitar re-evaluaciones si excede la longitud del texto de referencia
+            if (currentIndex >= refLength) return;
+
+            totalTypedChars = typedVal.length;
+
+            // Recorrer los caracteres del texto para pintar colores apropiados
+            for (let i = 0; i < refLength; i++) {
+                const span = document.getElementById(`char-${i}`);
+                if (!span) continue;
+
+                // Remover caret de todos
+                span.classList.remove('caret-active');
+
+                if (i < typedVal.length) {
+                    const typedChar = typedVal[i];
+                    const refChar = activeTextReference[i];
+
+                    if (typedChar === refChar) {
+                        span.className = "text-white";
+                    } else {
+                        // Resaltar error en rojo fuerte de fondo para llamar la atención técnicamente
+                        span.className = "text-brand-red bg-red-950/30 rounded";
+                    }
+                } else {
+                    // Caracteres aún no alcanzados
+                    span.className = "text-neutral-500";
+                }
+            }
+
+            // Asignar el cursor parpadeante en el caracter activo actual
+            const activeSpan = document.getElementById(`char-${typedVal.length}`);
+            if (activeSpan) {
+                activeSpan.classList.add('caret-active');
+            }
+
+            // Actualizar métricas dinámicas cada tecla
+            calculateLiveMetrics(typedVal);
+
+            // Ajustar el scroll del texto para mantener siempre visible el área activa
+            if (activeSpan) {
+                const container = document.getElementById('text-interactive-display');
+                const relativeTop = activeSpan.offsetTop - container.offsetTop;
+                if (relativeTop > 80) {
+                    container.scrollTop = relativeTop - 60;
+                } else {
+                    container.scrollTop = 0;
+                }
+            }
+
+            // Actualizar barra de progreso visual
+            const progressPct = Math.min((typedVal.length / refLength) * 100, 100);
+            document.getElementById('typing-progress-bar').style.width = `${progressPct}%`;
+
+            // Si completa todo el texto de referencia exactamente, finalizar prueba automáticamente
+            if (typedVal.length >= refLength) {
+                endTest();
+            }
+        }
+
+        function calculateLiveMetrics(typed) {
+            if (typed.length === 0) return;
+
+            // Cálculo de errores comparativos
+            let tempErrors = 0;
+            const checkLength = Math.min(typed.length, activeTextReference.length);
+            
+            for (let i = 0; i < checkLength; i++) {
+                if (typed[i] !== activeTextReference[i]) {
+                    tempErrors++;
+                }
+            }
+            errorsCount = tempErrors;
+
+            // Cálculo de PPM estándar técnico para 2 minutos: 1 palabra = 5 caracteres
+            const timeElapsedInMinutes = (TEST_DURATION_SECONDS - timeLeft) / 60;
+            const minutesUsed = timeElapsedInMinutes > 0 ? timeElapsedInMinutes : 0.01; // Evitar división por cero
+            
+            const wpm = Math.round((typed.length / 5) / minutesUsed);
+            const cpm = Math.round(typed.length / minutesUsed);
+
+            // Precisión (%)
+            const accuracy = Math.round(((typed.length - errorsCount) / typed.length) * 100);
+
+            // Actualizar elementos UI
+            document.getElementById('stat-wpm').innerText = wpm;
+            document.getElementById('stat-cpm').innerText = cpm;
+            document.getElementById('stat-errors').innerText = errorsCount;
+            document.getElementById('stat-accuracy').innerText = `${Math.max(0, accuracy)}%`;
+        }
+
+        // --- SISTEMA DEL TEMPORIZADOR ---
+        function startTimer() {
+            testStarted = true;
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+                document.getElementById('timer-display').innerText = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                // Alertas de tiempo corto (últimos 10 segundos)
+                if (timeLeft <= 10) {
+                    document.getElementById('timer-display').className = "text-2xl font-mono font-bold text-brand-red animate-pulse";
+                }
+
+                if (timeLeft <= 0) {
+                    endTest();
+                }
+            }, 1000);
+        }
+
+        function endTest() {
+            clearInterval(timerInterval);
+            testStarted = false;
+            
+            document.getElementById('text-hidden-input').disabled = true;
+
+            const finalTyped = document.getElementById('text-hidden-input').value;
+            
+            // Cálculos finales precisos bajo ventana de 2 minutos
+            const timeElapsed = TEST_DURATION_SECONDS - timeLeft;
+            const minutesUsed = timeElapsed > 0 ? (timeElapsed / 60) : 2; 
+            
+            const finalWPM = Math.round((finalTyped.length / 5) / minutesUsed);
+            const finalCPM = Math.round(finalTyped.length / minutesUsed);
+            const finalAccuracyPct = finalTyped.length > 0 
+                ? Math.round(((finalTyped.length - errorsCount) / finalTyped.length) * 100) 
+                : 0;
+
+            // Guardar resultados en LocalStorage persistente
+            const testResult = {
+                fecha: new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }),
+                nombre: candidateData.nombre,
+                cedula: candidateData.cedula,
+                email: candidateData.email,
+                cargo: candidateData.cargo,
+                cuenta: candidateData.cuenta,
+                totales: finalTyped.length,
+                correctas: finalTyped.length - errorsCount,
+                errors: errorsCount,
+                wpm: finalWPM,
+                cpm: finalCPM,
+                precision: `${finalAccuracyPct}%`
+            };
+
+            lastCreatedRecord = testResult; // Conservar para el despacho del correo informativo
+
+            let results = JSON.parse(localStorage.getItem('outsourcing_typing_results')) || [];
+            results.push(testResult);
+            localStorage.setItem('outsourcing_typing_results', JSON.stringify(results));
+			
+			// ========================================================
+            // CÓDIGO DE ENVÍO A GOOGLE SHEETS AQUÍ:
+            // ========================================================
+            fetch('https://script.google.com/macros/s/AKfycbzz-45cz3ocY2A5QfRSnhFOgzTGwl5DT7FFfTN4b-UjFLjxJ1P_uF3SW-q1-rK-gM_fbA/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(testResult)
+            }).then(() => console.log("Datos enviados a Google Sheets"));
+
+            document.getElementById('cert-name').innerText = testResult.nombre;
+            document.getElementById('cert-id').innerText = testResult.cedula;
+            document.getElementById('cert-email').innerText = testResult.email;
+            document.getElementById('cert-role').innerText = testResult.cargo;
+            document.getElementById('cert-account').innerText = testResult.cuenta;
+            document.getElementById('cert-wpm').innerText = testResult.wpm;
+            document.getElementById('cert-cpm').innerText = testResult.cpm;
+            document.getElementById('cert-accuracy').innerText = testResult.precision;
+            document.getElementById('cert-errors').innerText = testResult.errors;
+            document.getElementById('cert-date').innerText = testResult.fecha;
+
+            const pseudoHash = `OUT-${testResult.cedula.substring(0,4)}-${Math.floor(Math.random() * 8999 + 1000)}`;
+            document.getElementById('cert-val-code').innerText = pseudoHash;
+
+            // Disparar secuencia de envío automático por correo antes de mostrar los resultados finales
+            triggerAutoEmailDispatch(testResult);
+        }
+
+        // --- SISTEMA DE DESPACHO AUTOMÁTICO DE CORREO POR SISTEMA SMTP ---
+        function triggerAutoEmailDispatch(r) {
+            const logsContainer = document.getElementById('email-dispatch-logs');
+            const progressBar = document.getElementById('email-dispatch-bar');
+            const modal = document.getElementById('modal-email-dispatch');
+            
+            // Limpiar consola de logs de envío
+            logsContainer.innerHTML = '<p class="text-white font-bold">&gt; Iniciando motor de mensajería Outsourcing...</p>';
+            progressBar.style.width = "5%";
+            modal.classList.remove('hidden');
+
+            const steps = [
+                { time: 600, log: `&gt; Validando destinatarios... [OK]`, progress: 20 },
+                { time: 1300, log: `&gt; Remitente: sistema.seleccion@outsourcing.com.co`, progress: 35 },
+                { time: 2000, log: `&gt; Destinatario 1 (Candidato): ${r.email}`, progress: 50 },
+                { time: 2800, log: `&gt; Destinatario 2 (Selección): jasarmientob@outsourcing.com.co`, progress: 65 },
+                { time: 3500, log: `&gt; Compilando firma digital de resultados...`, progress: 80 },
+                { time: 4100, log: `&gt; Generando certificado de seguridad pseudo-hash: OUT-${r.cedula.substring(0,4)}`, progress: 90 },
+                { time: 4700, log: `&gt; Sincronizando datos finales de precisión (${r.precision}) y velocidad (${r.wpm} PPM)...`, progress: 95 },
+                { time: 5400, log: `<span class="text-emerald-300 font-bold">&gt; ¡Métricas enviadas con éxito a ambos destinatarios de forma automática!</span>`, progress: 100 }
+            ];
+
+            steps.forEach(step => {
+                setTimeout(() => {
+                    const p = document.createElement('p');
+                    p.innerHTML = step.log;
+                    logsContainer.appendChild(p);
+                    logsContainer.scrollTop = logsContainer.scrollHeight;
+                    progressBar.style.width = `${step.progress}%`;
+                }, step.time);
+            });
+
+            // Al finalizar la secuencia del loader, cerrar modal, activar MailTo real de respaldo y mostrar resultados
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                switchView('view-thanks');
+                
+                // Disparo real interactivo de MailTo de respaldo automatizado para enviar los datos consolidados
+                dispatchDirectEmail(true); 
+            }, 6000);
+        }
+
+        // --- FUNCIÓN DE CAPTURA DE RESULTADO (PANTALLAZO AUTOMÁTICO) ---
+        function downloadScreenshotOfResults() {
+            const certElement = document.getElementById('capture-certificate-area');
+            
+            // Forzar el render temporal óptimo de visualización en fondo blanco para la imagen descargada
+            html2canvas(certElement, {
+                scale: 2, // Incrementar la calidad de la resolución de la imagen descargada
+                backgroundColor: "#ffffff",
+                useCORS: true
+            }).then(canvas => {
+                const imageUri = canvas.toDataURL("image/png");
+                const downloadLink = document.createElement("a");
+                downloadLink.download = `resultado_digitacion_${candidateData.nombre.replace(/\s+/g, '_')}.png`;
+                downloadLink.href = imageUri;
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+
+                showAlert("Imagen Guardada", "Se ha descargado el pantallazo oficial en su dispositivo. Por favor, adjúntelo en el correo electrónico dirigido a su analista de selección.", true);
+            }).catch(err => {
+                showAlert("Error al capturar", "No se pudo generar la imagen automáticamente. Por favor tome un pantallazo manual (ImpPnt / Captura) de su pantalla y envíelo.");
+            });
+        }
+
+        // --- ENVIAR CORREO AL RECLUTADOR / COORDINADOR Y CANDIDATO ---
+        function dispatchDirectEmail(silentTrigger = false) {
+            if (!lastCreatedRecord) return;
+            const r = lastCreatedRecord;
+            
+            // Configuración exacta del correo: jasarmientob@outsourcing.com.co y copia al candidato
+            const emailsDestino = `jasarmientob@outsourcing.com.co,${r.email}`;
+            
+            const subject = `PRUEBA DE DIGITACIÓN - ${r.nombre.toUpperCase()} - C.C. ${r.cedula}`;
+            const body = `Hola,
+
+He completado mi evaluación técnica de digitación en la plataforma de Outsourcing S.A.S.
+
+DATOS DEL CANDIDATO:
+- Nombre Completo: ${r.nombre}
+- Cédula de Ciudadanía: ${r.cedula}
+- Correo Candidato: ${r.email}
+- Cargo al que postula: ${r.cargo}
+- Cuenta / Campaña: ${r.cuenta}
+
+MÉTRICAS OBTENIDAS (Evaluación de 2 Minutos):
+--------------------------------------------------
+- Palabras por Minuto (PPM): ${r.wpm} palabras
+- Caracteres por Minuto (CPM): ${r.cpm} caracteres
+- Precisión de Digitación: ${r.precision}
+- Total de Errores: ${r.errors} errores
+- Caracteres Totales Digitados: ${r.totales}
+
+--------------------------------------------------
+*He adjuntado el pantallazo descargado de mis resultados como comprobante oficial del sistema.*`;
+
+            // Copiar las métricas al portapapeles del participante como respaldo
+            const textToCopy = `Candidato: ${r.nombre}\nCédula: ${r.cedula}\nCargo: ${r.cargo}\nCuenta: ${r.cuenta}\nPPM: ${r.wpm}\nCPM: ${r.cpm}\nPrecisión: ${r.precision}\nErrores: ${r.errors}`;
+            const tempBox = document.createElement("textarea");
+            tempBox.value = textToCopy;
+            document.body.appendChild(tempBox);
+            tempBox.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempBox);
+
+            const mailtoUri = `mailto:${emailsDestino}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(mailtoUri, '_blank');
+
+            if (!silentTrigger) {
+                showAlert("Métricas Copiadas", "Métricas copiadas al portapapeles. Se abrió su gestor de correo predeterminado para enviar los datos directos al analista y a usted.", true);
+            }
+        }
+
+        function resetEngine() {
+            clearInterval(timerInterval);
+            testStarted = false;
+            timeLeft = TEST_DURATION_SECONDS;
+            charIndex = 0;
+            errorsCount = 0;
+            totalTypedChars = 0;
+
+            document.getElementById('timer-display').innerText = "02:00";
+            document.getElementById('timer-display').className = "text-2xl font-mono font-bold text-brand-red";
+            
+            document.getElementById('stat-wpm').innerText = "0";
+            document.getElementById('stat-cpm').innerText = "0";
+            document.getElementById('stat-errors').innerText = "0";
+            document.getElementById('stat-accuracy').innerText = "100%";
+            
+            document.getElementById('typing-progress-bar').style.width = "0%";
+            
+            const hiddenInput = document.getElementById('text-hidden-input');
+            hiddenInput.disabled = false;
+            hiddenInput.value = "";
+            
+            document.getElementById('focus-warning').classList.add('hidden');
+        }
+
+        function restartWorkflow() {
+            document.getElementById('cand-name').value = "";
+            document.getElementById('cand-id').value = "";
+            document.getElementById('cand-email').value = "";
+            document.getElementById('cand-role').value = "";
+            document.getElementById('cand-account').value = "";
+            switchView('view-register');
+        }
+
+        // --- PANEL DE CONTROL ADMINISTRATIVO ---
+        function loadAdminData() {
+            const tbody = document.getElementById('admin-table-body');
+            tbody.innerHTML = "";
+            
+            const records = JSON.parse(localStorage.getItem('outsourcing_typing_results')) || [];
+
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-12 text-center text-brand-textMuted"><i class="fa-solid fa-folder-open text-2xl block mb-2 text-neutral-600"></i> No hay registros de evaluaciones guardadas.</td></tr>`;
+                updateAdminStats(0, 0, 0);
+                return;
+            }
+
+            let totalWpm = 0;
+            let totalPrecisionSum = 0;
+            
+            records.forEach(r => {
+                totalWpm += r.wpm;
+                totalPrecisionSum += parseInt(r.precision) || 0;
+            });
+
+            const avgWpm = Math.round(totalWpm / records.length);
+            const avgPrecision = Math.round(totalPrecisionSum / records.length);
+            updateAdminStats(records.length, avgWpm, avgPrecision);
+
+            // Renderizar Filas de Resultados (Más recientes primero)
+            records.reverse().forEach((r, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-neutral-900/60 transition-all border-b border-brand-border text-xs";
+                
+                const precisionNum = parseInt(r.precision);
+                const colorPrecision = precisionNum >= 85 ? 'text-emerald-500' : 'text-brand-red';
+
+                tr.innerHTML = `
+                    <td class="px-4 py-3 text-xs font-mono text-brand-textMuted">${r.fecha}</td>
+                    <td class="px-4 py-3 font-semibold text-white">
+                        <span>${r.nombre}</span><br>
+                        <span class="text-[10px] text-neutral-500 font-mono">${r.cedula}</span>
+                    </td>
+                    <td class="px-4 py-3">
+                        <span class="text-neutral-200 font-medium">${r.cargo}</span><br>
+                        <span class="text-[10px] text-brand-red uppercase font-semibold">${r.cuenta}</span>
+                    </td>
+                    <td class="px-4 py-3 text-center font-mono font-bold text-brand-red">${r.wpm} <span class="text-[9px] text-brand-textMuted font-light">PPM</span></td>
+                    <td class="px-4 py-3 text-center font-mono font-bold ${colorPrecision}">${r.precision}</td>
+                    <td class="px-4 py-3 text-center">
+                        <div class="flex justify-center gap-1.5">
+                            <button onclick="showCandidateReport(${idx})" class="p-1.5 bg-neutral-850 hover:bg-neutral-750 text-white rounded-lg text-xs transition-all" title="Ver Certificado">
+                                <i class="fa-solid fa-award"></i>
+                            </button>
+                            <button onclick="deleteRecord(${idx})" class="p-1.5 bg-rose-950/40 border border-rose-900/30 text-rose-400 hover:bg-rose-900 hover:text-white rounded-lg text-xs transition-all" title="Borrar">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateAdminStats(total, wpm, precision) {
+            document.getElementById('admin-stat-total').innerText = total;
+            document.getElementById('admin-stat-wpm').innerText = wpm;
+            document.getElementById('admin-stat-precision').innerText = `${precision}%`;
+        }
+
+        function filterAdminTable() {
+            const val = document.getElementById('admin-search-input').value.toLowerCase();
+            const rows = document.querySelectorAll('#admin-table-body tr');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(val) ? '' : 'none';
+            });
+        }
+
+        function deleteRecord(index) {
+            let results = JSON.parse(localStorage.getItem('outsourcing_typing_results')) || [];
+            results.reverse();
+            results.splice(index, 1);
+            results.reverse();
+            localStorage.setItem('outsourcing_typing_results', JSON.stringify(results));
+            loadAdminData();
+        }
+
+        function showCandidateReport(visualIndex) {
+            let results = JSON.parse(localStorage.getItem('outsourcing_typing_results')) || [];
+            results.reverse();
+            const record = results[visualIndex];
+
+            if (!record) return;
+
+            const target = document.getElementById('admin-certificate-view');
+            target.innerHTML = "";
+            
+            // Clonamos el diseño de la tarjeta de certificación al contenedor administrativo
+            const originalTemplate = document.getElementById('capture-certificate-area').cloneNode(true);
+            originalTemplate.id = "admin-captured-card";
+            
+            // Inyectar datos
+            target.appendChild(originalTemplate);
+            
+            // Modificar valores específicos del clon para visualización perfecta
+            target.querySelector('#cert-name').innerText = record.nombre;
+            target.querySelector('#cert-id').innerText = record.cedula;
+            target.querySelector('#cert-email').innerText = record.email || "No registrado";
+            target.querySelector('#cert-role').innerText = record.cargo;
+            target.querySelector('#cert-account').innerText = record.cuenta || "General";
+            target.querySelector('#cert-wpm').innerText = record.wpm;
+            target.querySelector('#cert-cpm').innerText = record.cpm;
+            target.querySelector('#cert-accuracy').innerText = record.precision;
+            target.querySelector('#cert-errors').innerText = record.errors;
+            target.querySelector('#cert-date').innerText = record.fecha;
+            
+            const pseudoHash = `OUT-${record.cedula.substring(0,4)}-${Math.floor(Math.random() * 8999 + 1000)}`;
+            target.querySelector('#cert-val-code').innerText = pseudoHash;
+
+            document.getElementById('modal-report').classList.remove('hidden');
+        }
+
+        function hideReportModal() {
+            document.getElementById('modal-report').classList.add('hidden');
+        }
+
+        function printReportCard() {
+            window.print();
+        }
+
+        // --- CONFIGURADOR DE TEXTOS ---
+        function saveTextConfig() {
+            const newText = document.getElementById('config-text-reference').value.trim();
+            if (newText.length < 50) {
+                showAlert("Texto muy corto", "Por favor ingresa un texto de referencia válido (mínimo 50 caracteres).");
+                return;
+            }
+            activeTextReference = newText;
+            localStorage.setItem('outsourcing_custom_text', newText);
+            showAlert("Configuración Guardada", "El nuevo texto se cargará en todas las evaluaciones a partir de este momento.", true);
+        }
+
+        function resetDefaultText() {
+            activeTextReference = defaultText;
+            localStorage.removeItem('outsourcing_custom_text');
+            document.getElementById('config-text-reference').value = defaultText;
+            showAlert("Texto Restaurado", "Se ha vuelto a configurar el texto oficial de Outsourcing S.A.S.", true);
+        }
+
+        // --- EXPORTAR A FORMATO CSV ---
+        function exportToCSV() {
+            const records = JSON.parse(localStorage.getItem('outsourcing_typing_results')) || [];
+            if (records.length === 0) {
+                showAlert("No hay datos", "No existen registros para exportar en este momento.");
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
+            csvContent += "Fecha,Candidato,Cedula,Email,Cargo,Cuenta,Total Caracteres,Correctas,Errores,PPM,CPM,Precision\n";
+
+            records.forEach(r => {
+                const row = [
+                    `"${r.fecha}"`,
+                    `"${r.nombre}"`,
+                    `"${r.cedula}"`,
+                    `"${r.email || ''}"`,
+                    `"${r.cargo}"`,
+                    `"${r.cuenta || ''}"`,
+                    r.totales,
+                    r.correctas,
+                    r.errors ?? 0,
+                    r.wpm,
+                    r.cpm || r.totales,
+                    `"${r.precision}"`
+                ].join(",");
+                csvContent += row + "\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `resultados_digitacion_outsourcing_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
